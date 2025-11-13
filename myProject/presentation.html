@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Analyzer - AI-Powered Facial Recognition System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .presentation {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide h2 {
+            font-size: 2.5em;
+            color: #764ba2;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            color: #667eea;
+            margin: 25px 0 15px 0;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .content {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card h3 {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list li {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.2em;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 3px solid #667eea;
+        }
+
+        .architecture-layer {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #764ba2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .architecture-layer h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .emoji {
+            font-size: 3em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+            }
+
+            .slide h1 {
+                font-size: 2.5em;
+            }
+
+            .slide h2 {
+                font-size: 2em;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide">
+            <div class="emoji">🎭</div>
+            <h1>Face Analyzer</h1>
+            <p class="subtitle">AI-Powered Facial Recognition & Analysis System</p>
+            <div class="highlight">
+                <p style="text-align: center; font-size: 1.3em; line-height: 1.8;">
+                    A comprehensive web application leveraging cutting-edge machine learning models 
+                    to analyze facial features, detect emotions, predict age and gender, 
+                    and compare faces with high accuracy.
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Project Overview -->
+        <div class="slide">
+            <h2>📋 Project Overview</h2>
+            <div class="content">
+                <p style="margin-bottom: 30px;">
+                    Face Analyzer is a sophisticated Django-based web application that combines 
+                    computer vision and deep learning to provide real-time facial analysis capabilities.
+                </p>
+                
+                <h3>Key Objectives:</h3>
+                <ul class="list">
+                    <li>Provide accurate facial feature detection and analysis</li>
+                    <li>Enable real-time emotion recognition from facial expressions</li>
+                    <li>Predict demographic information (age and gender)</li>
+                    <li>Compare and match faces for similarity analysis</li>
+                    <li>Offer a user-friendly interface for seamless interaction</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Core Features -->
+        <div class="slide">
+            <h2>✨ Core Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>😊 Emotion Detection</h3>
+                    <p>Identifies 7 different emotions: Happiness, Sadness, Anger, Fear, Surprise, Disgust, and Neutral using deep learning models.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>👤 Gender Recognition</h3>
+                    <p>Accurately predicts gender from facial features using pre-trained Caffe models.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎂 Age Estimation</h3>
+                    <p>Estimates age range across 8 categories from infants to seniors with high precision.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔍 Face Comparison</h3>
+                    <p>Compares two faces and provides a similarity percentage using facial landmark analysis.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📸 Real-time Analysis</h3>
+                    <p>Processes images in real-time with instant results and visual feedback.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔐 User Authentication</h3>
+                    <p>Secure login and signup system with personalized user experiences.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Technology Stack -->
+        <div class="slide">
+            <h2>🛠️ Technology Stack</h2>
+            
+            <h3>Backend Framework</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Django 4.2+</span>
+                <span class="tech-badge">Python 3.x</span>
+            </div>
+
+            <h3>Machine Learning & AI</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">TensorFlow 2.12+</span>
+                <span class="tech-badge">Keras</span>
+                <span class="tech-badge">OpenCV 4.8+</span>
+                <span class="tech-badge">MediaPipe</span>
+                <span class="tech-badge">Transformers</span>
+                <span class="tech-badge">PyTorch</span>
+            </div>
+
+            <h3>Frontend</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Tailwind CSS</span>
+            </div>
+
+            <h3>Additional Libraries</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">NumPy</span>
+                <span class="tech-badge">Pillow</span>
+                <span class="tech-badge">Django CORS Headers</span>
+            </div>
+        </div>
+
+        <!-- Slide 5: System Architecture -->
+        <div class="slide">
+            <h2>🏗️ System Architecture</h2>
+            <div class="architecture-diagram">
+                <div class="architecture-layer">
+                    <h4>1. Presentation Layer</h4>
+                    <p>User interface built with HTML, CSS, JavaScript, and Tailwind CSS for responsive design</p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>2. Application Layer</h4>
+                    <p>Django views and URL routing handling user requests and business logic</p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>3. AI/ML Processing Layer</h4>
+                    <p>
+                        • MediaPipe for facial landmark detection<br>
+                        • TensorFlow/Keras for emotion recognition<br>
+                        • Caffe models for age and gender prediction
+                    </p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>4. Data Layer</h4>
+                    <p>SQLite database for user management and Django ORM for data operations</p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>5. Model Layer</h4>
+                    <p>Pre-trained models: RAF emotion model, Age/Gender Caffe models</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: How It Works -->
+        <div class="slide">
+            <h2>⚙️ How It Works</h2>
+            <div class="content">
+                <h3>1. Image Capture & Upload</h3>
+                <p>User captures or uploads an image through the web interface</p>
+
+                <h3>2. Face Detection</h3>
+                <p>MediaPipe FaceMesh identifies facial landmarks and extracts the face region</p>
+
+                <h3>3. Feature Extraction</h3>
+                <p>The system extracts relevant features from the detected face region</p>
+
+                <h3>4. Model Inference</h3>
+                <ul class="list">
+                    <li><strong>Emotion:</strong> RAF model analyzes facial expressions</li>
+                    <li><strong>Age:</strong> Caffe model predicts age range</li>
+                    <li><strong>Gender:</strong> Caffe model classifies gender</li>
+                </ul>
+
+                <h3>5. Results Display</h3>
+                <p>Analysis results are displayed in real-time with confidence scores</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Key Models -->
+        <div class="slide">
+            <h2>🤖 AI Models Used</h2>
+            
+            <div class="highlight">
+                <h3 style="color: white; margin-top: 0;">RAF Emotion Model</h3>
+                <p>Real-world Affective Faces (RAF) database trained model for emotion recognition</p>
+                <p><strong>Output:</strong> 7 emotion classes with confidence scores</p>
+            </div>
+
+            <div class="highlight">
+                <h3 style="color: white; margin-top: 0;">Age Prediction Model</h3>
+                <p>Caffe-based deep learning model trained on diverse age datasets</p>
+                <p><strong>Output:</strong> 8 age ranges from 0-100 years</p>
+            </div>
+
+            <div class="highlight">
+                <h3 style="color: white; margin-top: 0;">Gender Classification Model</h3>
+                <p>Caffe model for binary gender classification</p>
+                <p><strong>Output:</strong> Male or Female with confidence score</p>
+            </div>
+
+            <div class="highlight">
+                <h3 style="color: white; margin-top: 0;">MediaPipe FaceMesh</h3>
+                <p>Google's solution for facial landmark detection with 468 3D landmarks</p>
+                <p><strong>Purpose:</strong> Face detection and feature extraction</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Applications -->
+        <div class="slide">
+            <h2>🎯 Real-World Applications</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>🏥 Healthcare</h3>
+                    <p>Patient emotion monitoring and mental health assessment</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🛍️ Retail</h3>
+                    <p>Customer sentiment analysis and personalized shopping experiences</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Security</h3>
+                    <p>Identity verification and access control systems</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📚 Education</h3>
+                    <p>Student engagement tracking and adaptive learning systems</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎮 Entertainment</h3>
+                    <p>Gaming experiences and interactive media applications</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Market Research</h3>
+                    <p>Consumer reaction analysis and product testing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Features in Detail -->
+        <div class="slide">
+            <h2>🔬 Technical Features</h2>
+            <div class="content">
+                <ul class="list">
+                    <li><strong>Model Caching:</strong> LRU cache implementation for efficient model loading</li>
+                    <li><strong>Base64 Image Processing:</strong> Seamless image encoding/decoding for web transfer</li>
+                    <li><strong>Real-time Processing:</strong> Optimized inference pipeline for instant results</li>
+                    <li><strong>Error Handling:</strong> Comprehensive logging and error management</li>
+                    <li><strong>CSRF Protection:</strong> Secure API endpoints with Django security features</li>
+                    <li><strong>User Authentication:</strong> Login/signup system with session management</li>
+                    <li><strong>Image Storage:</strong> Secure file storage for user uploads and comparisons</li>
+                    <li><strong>Responsive Design:</strong> Mobile-friendly interface with Tailwind CSS</li>
+                    <li><strong>API Endpoints:</strong> RESTful API design for easy integration</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 10: Project Structure -->
+        <div class="slide">
+            <h2>📁 Project Structure</h2>
+            <div class="content">
+                <div class="architecture-layer">
+                    <h4>myProject/ (Root)</h4>
+                    <p>Main Django project directory with settings and configuration</p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>face_analyzer/</h4>
+                    <p>Core application with views, models, templates, and static files</p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>movies/</h4>
+                    <p>Additional application module (extensible architecture)</p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>Model Files</h4>
+                    <p>
+                        • raf_model.json & raf_model.weights.h5 (Emotion)<br>
+                        • age_deploy.prototxt & age_net.caffemodel<br>
+                        • gender_deploy.prototxt & gender_net.caffemodel
+                    </p>
+                </div>
+                <div class="architecture-layer">
+                    <h4>Configuration</h4>
+                    <p>requirements.txt, package.json, tailwind.config.js, db.sqlite3</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Future Enhancements -->
+        <div class="slide">
+            <h2>🚀 Future Enhancements</h2>
+            <div class="content">
+                <ul class="list">
+                    <li><strong>Multi-face Detection:</strong> Analyze multiple faces in a single image</li>
+                    <li><strong>Video Analysis:</strong> Real-time emotion tracking in video streams</li>
+                    <li><strong>Advanced Emotions:</strong> Detect micro-expressions and complex emotions</li>
+                    <li><strong>3D Face Reconstruction:</strong> Generate 3D models from 2D images</li>
+                    <li><strong>Facial Recognition Database:</strong> Build and search face databases</li>
+                    <li><strong>API Integration:</strong> RESTful API for third-party applications</li>
+                    <li><strong>Mobile App:</strong> Native iOS and Android applications</li>
+                    <li><strong>Cloud Deployment:</strong> Scalable cloud infrastructure</li>
+                    <li><strong>Analytics Dashboard:</strong> Historical data and trend analysis</li>
+                    <li><strong>Voice Analysis:</strong> Integrate voice emotion detection</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 12: Challenges & Solutions -->
+        <div class="slide">
+            <h2>💡 Challenges & Solutions</h2>
+            <div class="content">
+                <h3>Challenge 1: Model Loading Performance</h3>
+                <p><strong>Solution:</strong> Implemented LRU caching to load models once and reuse them</p>
+
+                <h3>Challenge 2: Real-time Processing</h3>
+                <p><strong>Solution:</strong> Optimized image preprocessing and model inference pipeline</p>
+
+                <h3>Challenge 3: Cross-browser Compatibility</h3>
+                <p><strong>Solution:</strong> Used Base64 encoding for universal image transfer</p>
+
+                <h3>Challenge 4: Model Accuracy</h3>
+                <p><strong>Solution:</strong> Integrated multiple pre-trained models with proven accuracy</p>
+
+                <h3>Challenge 5: User Experience</h3>
+                <p><strong>Solution:</strong> Designed intuitive UI with Tailwind CSS and responsive design</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: Installation & Setup -->
+        <div class="slide">
+            <h2>⚡ Installation & Setup</h2>
+            <div class="content">
+                <h3>1. Clone the Repository</h3>
+                <div class="highlight">
+                    <code>git clone [repository-url]</code>
+                </div>
+
+                <h3>2. Install Python Dependencies</h3>
+                <div class="highlight">
+                    <code>pip install -r requirements.txt</code>
+                </div>
+
+                <h3>3. Install Node Dependencies</h3>
+                <div class="highlight">
+                    <code>npm install</code>
+                </div>
+
+                <h3>4. Run Migrations</h3>
+                <div class="highlight">
+                    <code>python manage.py migrate</code>
+                </div>
+
+                <h3>5. Start Development Server</h3>
+                <div class="highlight">
+                    <code>python manage.py runserver</code>
+                </div>
+
+                <h3>6. Build Tailwind CSS (Optional)</h3>
+                <div class="highlight">
+                    <code>npm run build</code>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Demo & Usage -->
+        <div class="slide">
+            <h2>🎬 Usage Guide</h2>
+            <div class="content">
+                <h3>Step 1: Register/Login</h3>
+                <p>Create an account or login to access the face analyzer</p>
+
+                <h3>Step 2: Upload Image</h3>
+                <p>Capture a photo using your webcam or upload an existing image</p>
+
+                <h3>Step 3: Select Analysis Options</h3>
+                <p>Choose which features to analyze: emotion, age, gender, or all</p>
+
+                <h3>Step 4: View Results</h3>
+                <p>Get instant analysis results with confidence scores and visualizations</p>
+
+                <h3>Step 5: Compare Faces (Optional)</h3>
+                <p>Upload two images to compare facial similarity</p>
+
+                <h3>Step 6: Save & Export</h3>
+                <p>Save your analysis results for future reference</p>
+            </div>
+        </div>
+
+        <!-- Slide 15: Conclusion -->
+        <div class="slide">
+            <div class="emoji">🎉</div>
+            <h2 style="text-align: center;">Thank You!</h2>
+            <div class="highlight">
+                <h3 style="color: white; text-align: center; margin-top: 0;">Face Analyzer</h3>
+                <p style="text-align: center; font-size: 1.2em; margin: 20px 0;">
+                    Transforming facial analysis with AI and machine learning
+                </p>
+                <p style="text-align: center; font-size: 1.1em;">
+                    Built with ❤️ using Django, TensorFlow, OpenCV, and MediaPipe
+                </p>
+            </div>
+            <div class="content" style="margin-top: 40px; text-align: center;">
+                <h3>Key Takeaways</h3>
+                <ul class="list" style="text-align: left; max-width: 800px; margin: 30px auto;">
+                    <li>Comprehensive facial analysis platform</li>
+                    <li>Multiple AI models working in harmony</li>
+                    <li>Real-time processing capabilities</li>
+                    <li>User-friendly and secure</li>
+                    <li>Scalable and extensible architecture</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Face Analyzer - AI-Powered Facial Recognition System</p>
+        <p style="margin-top: 10px; font-size: 0.9em;">© 2024 | Built with Django & TensorFlow</p>
+    </div>
+
+    <script>
+        // Smooth scroll animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            slides.forEach(slide => {
+                observer.observe(slide);
+            });
+        });
+    </script>
+</body>
+</html>
